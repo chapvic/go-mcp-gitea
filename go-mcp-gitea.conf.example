@@ -1,0 +1,61 @@
+# go-mcp-gitea configuration
+#
+# Copy this file to go-mcp-gitea.conf and fill in the values.
+# go-mcp-gitea.conf is looked up next to the go-mcp-gitea binary.
+#
+# Settings priority:
+#   -token (CLI)     > GITEA_TOKEN (env) > token (this file)
+#   -auth-token (CLI) > MCP_AUTH_TOKEN (env) > auth_token (this file)
+#   -debug (CLI)     > debug (this file) > default
+#   -c (CLI)         sets config path instead of looking next to the binary
+#   base_url         from this file only (default: https://gitfox.ru)
+#   http_timeout     from this file only (default: 30s)
+#   default_repo_limit, enabled, read_only — from this file only
+
+[gitea]
+# Base URL of the Gitea instance. Without /api/v1 — the SDK adds it.
+base_url = "https://gitfox.ru"
+
+# Access token.
+# Priority: -token (CLI) > GITEA_TOKEN (env) > token (this file).
+# Recommended to leave empty and pass via GITEA_TOKEN,
+# for example in the env section of mcp.json for LM Studio.
+token = ""
+
+[behavior]
+# HTTP timeout for Gitea requests (Go duration: "30s", "1m", "500ms")
+http_timeout = "30s"
+
+# Debug output of the Gitea SDK to stderr
+debug = false
+
+# Default repository limit for the list_repositories tool
+default_repo_limit = 20
+
+[server]
+# Path to TLS certificate file. When set together with key_file, HTTPS is enabled.
+# cert_file = "/path/to/cert.pem"
+# key_file = "/path/to/key.pem"
+
+# Disable localhost protection (debugging only).
+# When true, the server accepts requests regardless of the Host header,
+# which is normally rejected to prevent DNS rebinding attacks.
+# insecure = false
+
+# Bearer token for HTTP/SSE requests.
+# Priority: -auth-token (CLI) > MCP_AUTH_TOKEN (env) > auth_token (this file).
+# Empty means no authentication (default). When set, all HTTP/SSE requests
+# must include the header: Authorization: Bearer <auth_token>.
+# In LM Studio / Bionic, add this header under "Request headers".
+# auth_token = ""
+
+[tools]
+# If true, only read-only tools are enabled (list_*, get_*, search_*).
+# Write operations (create_*, edit_*, delete_*, merge_*, fork_*) are disabled.
+# Takes precedence over the enabled list below.
+read_only = false
+
+# An empty enabled list means all tools are enabled.
+# To limit the set of tools, list them explicitly, e.g. read-only:
+# enabled = ["list_repositories", "get_dir_content", "search_repos", "get_file_content", "get_my_user_info", "get_user_orgs", "list_branches", "list_commits", "get_commit", "list_issues", "get_issue", "list_pull_requests", "get_pull_request", "get_pull_request_diff", "list_pull_request_reviews", "list_releases", "get_release", "get_latest_release", "list_tags", "get_server_version", "list_org_teams"]
+enabled = []

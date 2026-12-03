@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "go-mcp-gitea": {
+      "command": "/absolute/path/to/go-mcp-gitea",
+      "env": {
+        "GITEA_TOKEN": "insert_your_token_here"
+      }
+    }
+  }
+}

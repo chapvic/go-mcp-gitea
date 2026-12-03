@@ -1,0 +1,10 @@
+go-mcp-gitea
+go-mcp-gitea.conf
+mcp.json
+mcp-http.json
+mcp-sse.json
+tmp
+*.sh
+.git
+.gitignore
+README.md

@@ -1,0 +1,6 @@
+/go-mcp-gitea
+/go-mcp-gitea.conf
+/mcp.json
+/tmp
+*.sh
+

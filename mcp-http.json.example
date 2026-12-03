@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "go-mcp-gitea": {
+      "url": "http://<vm-address>:8000/mcp"
+    }
+  }
+}
